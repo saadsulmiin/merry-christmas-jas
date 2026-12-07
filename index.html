@@ -1007,6 +1007,276 @@
             to   { opacity: 0; transform: translateY(18px) scale(.2); }
         }
 
+        /* ---------- shake hint ---------- */
+        .shake-hint {
+            display: none;
+            margin-top: 1.2rem;
+            font-family: 'Cinzel', serif;
+            font-size: .65rem;
+            letter-spacing: .3em;
+            color: rgba(255,255,255,.6);
+            animation: breathe 2.4s ease-in-out infinite;
+        }
+        @media (pointer: coarse) { .shake-hint { display: block; } }
+
+        /* ---------- same sky / hug ---------- */
+        .distance {
+            position: relative;
+            max-width: 600px;
+            margin: 0 auto 2rem;
+            aspect-ratio: 3 / 1;
+        }
+        .distance .arc { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+        .distance .arc path { animation: dash 1.5s linear infinite; }
+        @keyframes dash { to { stroke-dashoffset: -28; } }
+        .pin {
+            position: absolute;
+            bottom: 0;
+            transform: translate(-50%, 0);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: .3rem;
+        }
+        .pin-a { left: 10%; }
+        .pin-b { left: 90%; }
+        .pin-heart {
+            font-size: 2rem;
+            color: #ff3b55;
+            text-shadow: 0 0 16px rgba(255, 59, 85, .9);
+            animation: beat 1.3s ease-in-out infinite;
+        }
+        .pin-b .pin-heart { color: #fff; text-shadow: 0 0 16px rgba(255,255,255,.9); animation-delay: .65s; }
+        .pin small {
+            font-family: 'Cinzel', serif;
+            letter-spacing: .3em;
+            font-size: .7rem;
+            color: rgba(255,255,255,.8);
+        }
+        @keyframes beat {
+            0%, 100% { transform: scale(1); }
+            15% { transform: scale(1.25); }
+            30% { transform: scale(1); }
+            45% { transform: scale(1.18); }
+        }
+        .pin-b.hugged .pin-heart { animation: hugged .8s ease; }
+        @keyframes hugged { 0% { transform: scale(1); } 40% { transform: scale(1.9); color: #ff3b55; } 100% { transform: scale(1); } }
+        .traveler {
+            position: absolute;
+            left: 0; top: 0;
+            font-size: 1.5rem;
+            color: #ff3b55;
+            text-shadow: 0 0 14px #ff3b55, 0 0 30px rgba(255,255,255,.6);
+            pointer-events: none;
+            translate: -50% -50%;
+        }
+        .hug-count {
+            margin-top: 1.2rem;
+            font-style: italic;
+            color: rgba(255, 235, 238, .75);
+            font-size: 1.05rem;
+        }
+
+        /* ---------- typewriter note ---------- */
+        .note-card {
+            position: relative;
+            max-width: 640px;
+            min-height: 22rem;
+            margin: 2rem auto 0;
+            padding: clamp(1.8rem, 5vw, 3rem);
+            text-align: left;
+            border-radius: 24px;
+            background: linear-gradient(160deg, rgba(255,255,255,.12), rgba(255,255,255,.03));
+            border: 1px solid rgba(255,255,255,.18);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            box-shadow: 0 30px 60px rgba(0,0,0,.35), inset 0 1px 0 rgba(255,255,255,.2);
+        }
+        .note-card::before {
+            content: '❝';
+            position: absolute;
+            top: -.4rem; left: 1.2rem;
+            font-size: 4.5rem;
+            color: #ff3b55;
+            opacity: .6;
+            font-family: Georgia, serif;
+        }
+        .typed {
+            display: inline;
+            white-space: pre-wrap;
+            font-size: clamp(1.1rem, 2.6vw, 1.35rem);
+            line-height: 1.85;
+            color: #fbeff1;
+        }
+        .typed .sig {
+            font-family: 'Great Vibes', cursive;
+            font-size: 1.9em;
+            color: #ff5a6e;
+        }
+        .caret {
+            display: inline-block;
+            width: 2px; height: 1.3em;
+            margin-left: 2px;
+            vertical-align: text-bottom;
+            background: #ff5a6e;
+            animation: breathe .9s steps(2) infinite;
+        }
+        .note-card.done .caret { display: none; }
+
+        /* ---------- boarding pass ---------- */
+        .pass {
+            display: flex;
+            max-width: 720px;
+            margin: 0 auto;
+            text-align: left;
+            color: #2a1218;
+            filter: drop-shadow(0 30px 40px rgba(0,0,0,.45));
+            transform: rotate(-1.5deg);
+        }
+        .pass.visible { transform: rotate(-1.5deg); }
+        .pass:hover { transform: rotate(0) scale(1.01); transition: transform .5s ease; }
+        .pass-main, .pass-stub {
+            background:
+                radial-gradient(circle at 0 0, transparent 0, transparent 0),
+                linear-gradient(180deg, #ffffff, #fbf1f2);
+        }
+        .pass-main {
+            flex: 1;
+            border-radius: 20px 0 0 20px;
+            overflow: hidden;
+            -webkit-mask: radial-gradient(circle 14px at 100% 0, transparent 98%, #000) top / 100% 51% no-repeat,
+                          radial-gradient(circle 14px at 100% 100%, transparent 98%, #000) bottom / 100% 51% no-repeat;
+            mask: radial-gradient(circle 14px at 100% 0, transparent 98%, #000) top / 100% 51% no-repeat,
+                  radial-gradient(circle 14px at 100% 100%, transparent 98%, #000) bottom / 100% 51% no-repeat;
+        }
+        .pass-head {
+            display: flex;
+            justify-content: space-between;
+            gap: 1rem;
+            padding: .9rem 1.4rem;
+            background: repeating-linear-gradient(115deg, #d7263d 0 16px, #c8102e 16px 32px);
+            color: #fff;
+            font-family: 'Cinzel', serif;
+            font-weight: 700;
+            font-size: clamp(.6rem, 1.6vw, .78rem);
+            letter-spacing: .25em;
+        }
+        .pass-route {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: .8rem;
+            padding: 1.4rem 1.4rem .6rem;
+        }
+        .pass-route > div:not(.plane) { display: flex; flex-direction: column; }
+        .pass-route > div:last-child { text-align: right; }
+        .pass small {
+            font-family: 'Cinzel', serif;
+            font-size: .58rem;
+            letter-spacing: .25em;
+            color: #b3122b;
+        }
+        .pass-route b {
+            font-family: 'Cinzel', serif;
+            font-size: clamp(1.2rem, 4.5vw, 2rem);
+            letter-spacing: .08em;
+        }
+        .pass-route em { font-size: .95rem; color: #7a5a60; }
+        .plane {
+            flex: 1;
+            text-align: center;
+            color: #d7263d;
+            font-size: 1.1rem;
+            letter-spacing: .3em;
+            border-bottom: 2px dashed rgba(215, 38, 61, .35);
+            padding-bottom: .3rem;
+        }
+        .pass-grid {
+            display: grid;
+            grid-template-columns: repeat(4, auto);
+            gap: .8rem 1.2rem;
+            padding: .8rem 1.4rem;
+        }
+        .pass-grid div { display: flex; flex-direction: column; }
+        .pass-grid span { font-size: 1.05rem; font-weight: 600; }
+        .pass-incl {
+            margin: 0 1.4rem 1.2rem;
+            padding-top: .7rem;
+            border-top: 1px solid rgba(0,0,0,.08);
+            font-style: italic;
+            font-size: .95rem;
+            color: #7a5a60;
+        }
+        .pass-stub {
+            width: 130px;
+            border-radius: 0 20px 20px 0;
+            border-left: 2px dashed rgba(215, 38, 61, .4);
+            padding: 1.2rem 1rem;
+            display: flex;
+            flex-direction: column;
+            gap: .2rem;
+            -webkit-mask: radial-gradient(circle 14px at 0 0, transparent 98%, #000) top / 100% 51% no-repeat,
+                          radial-gradient(circle 14px at 0 100%, transparent 98%, #000) bottom / 100% 51% no-repeat;
+            mask: radial-gradient(circle 14px at 0 0, transparent 98%, #000) top / 100% 51% no-repeat,
+                  radial-gradient(circle 14px at 0 100%, transparent 98%, #000) bottom / 100% 51% no-repeat;
+        }
+        .pass-stub b { font-family: 'Cinzel', serif; font-size: 1.2rem; margin-bottom: .5rem; color: #c8102e; }
+        .barcode {
+            margin-top: auto;
+            height: 46px;
+            background: repeating-linear-gradient(90deg, #2a1218 0 2px, transparent 2px 4px, #2a1218 4px 5px, transparent 5px 8px, #2a1218 8px 11px, transparent 11px 13px);
+        }
+        @media (max-width: 560px) {
+            .pass { flex-direction: column; transform: none; }
+            .pass.visible { transform: none; }
+            .pass-main { border-radius: 20px 20px 0 0; -webkit-mask: none; mask: none; }
+            .pass-stub {
+                width: auto;
+                border-radius: 0 0 20px 20px;
+                border-left: none;
+                border-top: 2px dashed rgba(215, 38, 61, .4);
+                flex-direction: row;
+                flex-wrap: wrap;
+                align-items: center;
+                gap: .4rem .8rem;
+                -webkit-mask: none; mask: none;
+            }
+            .pass-stub b { margin: 0 .6rem 0 0; }
+            .barcode { flex-basis: 100%; height: 34px; }
+            .pass-grid { grid-template-columns: repeat(2, 1fr); }
+        }
+
+        /* ---------- fireworks + music ---------- */
+        #fireworks {
+            position: fixed; inset: 0;
+            width: 100%; height: 100%;
+            pointer-events: none;
+            z-index: 15;
+        }
+        .sky-btn { margin-top: 2rem; }
+        .music-btn {
+            position: fixed;
+            right: 1.1rem; bottom: 1.1rem;
+            z-index: 90;
+            width: 48px; height: 48px;
+            border-radius: 50%;
+            border: 1px solid rgba(255,255,255,.35);
+            background: rgba(215, 38, 61, .85);
+            color: #fff;
+            font-size: 1.3rem;
+            cursor: pointer;
+            backdrop-filter: blur(6px);
+            box-shadow: 0 0 0 0 rgba(255, 59, 85, .6), 0 8px 20px rgba(0,0,0,.4);
+            transition: background .3s ease;
+        }
+        .music-btn.playing { animation: ring 1.8s ease-out infinite; }
+        .music-btn.muted { background: rgba(255,255,255,.12); text-decoration: line-through; }
+        @keyframes ring {
+            0% { box-shadow: 0 0 0 0 rgba(255, 59, 85, .55), 0 8px 20px rgba(0,0,0,.4); }
+            100% { box-shadow: 0 0 0 18px rgba(255, 59, 85, 0), 0 8px 20px rgba(0,0,0,.4); }
+        }
+        body.locked .music-btn { display: none; }
+
         .confetti {
             position: fixed;
             z-index: 80;
@@ -1045,9 +1315,10 @@
 
     <!-- hero -->
     <header class="hero">
-        <div class="eyebrow">SEASON'S GREETINGS</div>
+        <div class="eyebrow">OUR VERY FIRST CHRISTMAS</div>
         <h1 id="title">Merry Christmas</h1>
-        <p class="sub">A little scroll of wishes, sealed with warmth and sent your way <span id="heroName"></span></p>
+        <p class="sub">Miles apart, but under the same moon tonight<span id="heroName"></span></p>
+        <p class="shake-hint" id="shakeHint">✦ shake your phone for a snowstorm ✦</p>
         <div class="ornament-row" aria-hidden="true">
             <span style="--c:#b3263a"></span>
             <span style="--c:#ffffff"></span>
@@ -1076,18 +1347,18 @@
                             <circle cx="42.5" cy="22.5" r="1.4" fill="#fff" opacity=".6"/>
                         </svg>
                         <div class="greeting">Dearest <span id="toName">You</span>,</div>
-                        <p>As snow settles softly and the candles glow,<br>
-                           here's a quiet wish, wrapped just for you —<br>
-                           may your heart feel as light as falling snow,<br>
-                           and your home be filled with love all through.</p>
+                        <p>Our very first Christmas, with miles in between,<br>
+                           yet every snowflake here falls for you, it seems.<br>
+                           Look up at the moon, so silver and bright —<br>
+                           I'm looking up too, holding you close tonight.</p>
                         <div class="divider">❄</div>
                         <ul class="wishes">
-                            <li>Warm cocoa evenings &amp; laughter that lingers</li>
-                            <li>Kind souls around you, near and far</li>
-                            <li>Dreams that sparkle brighter than tinsel</li>
-                            <li>A new year kinder than the last</li>
+                            <li>A cosy night &amp; something warm to sip</li>
+                            <li>Laughter with the people around you</li>
+                            <li>A smile each time you think of us</li>
+                            <li>Counting down the days till we're together</li>
                         </ul>
-                        <div class="signoff">With love, <span id="fromName">Me</span></div>
+                        <div class="signoff">Missing you, <span id="fromName">Me</span></div>
                         <div class="seal" id="seal" aria-hidden="true">✦</div>
                     </div>
                 </div>
@@ -1103,50 +1374,104 @@
         <div class="marquee-track" id="marquee"></div>
     </div>
 
+    <!-- same sky / send a hug -->
+    <section class="section same-sky">
+        <h2 class="reveal">Same Moon, Same Sky</h2>
+        <p class="lead reveal">Different places tonight — but look up. I'm looking too.</p>
+        <div class="distance reveal">
+            <svg viewBox="0 0 600 200" class="arc" aria-hidden="true">
+                <path id="hugPath" d="M60,160 Q300,-40 540,160" fill="none" stroke="rgba(255,255,255,.55)" stroke-width="2" stroke-dasharray="4 10" stroke-linecap="round"/>
+            </svg>
+            <div class="pin pin-a"><span class="pin-heart">❤</span><small id="pinFrom">SAAD</small></div>
+            <div class="pin pin-b"><span class="pin-heart">❤</span><small id="pinTo">JAZ</small></div>
+        </div>
+        <button class="btn hug-btn" id="hugBtn" type="button">SEND A HUG 🤗</button>
+        <p class="hug-count" id="hugCount">every hug travels the whole distance ✦</p>
+    </section>
+
+    <!-- typewriter note -->
+    <section class="section">
+        <h2 class="reveal">A Little Note</h2>
+        <div class="note-card reveal" id="noteCard">
+            <p class="typed" id="typed"></p><span class="caret" aria-hidden="true"></span>
+        </div>
+    </section>
+
+    <!-- wish cards -->
+    <section class="section">
+        <h2 class="reveal">Four Little Gifts</h2>
+        <p class="lead reveal">Since I can't hand them to you in person this year</p>
+        <div class="cards">
+            <article class="card">
+                <span class="icon">🤗</span>
+                <h3>A HUG</h3>
+                <p>Wrap your arms around yourself, nice and tight. That one's from me.</p>
+            </article>
+            <article class="card">
+                <span class="icon">💋</span>
+                <h3>A KISS</h3>
+                <p>Saved for the mistletoe — redeemable next Christmas, with interest.</p>
+            </article>
+            <article class="card">
+                <span class="icon">🤞</span>
+                <h3>A PROMISE</h3>
+                <p>Next Christmas, I'm not on a screen. I'm right there beside you.</p>
+            </article>
+            <article class="card">
+                <span class="icon">❤️</span>
+                <h3>MY HEART</h3>
+                <p>It's been with you all along, across every mile. Keep it safe.</p>
+            </article>
+        </div>
+    </section>
+
+    <!-- boarding pass to next christmas -->
+    <section class="section">
+        <h2 class="reveal">Next Christmas</h2>
+        <p class="lead reveal">Your ticket is already booked</p>
+        <div class="pass reveal" id="pass">
+            <div class="pass-main">
+                <div class="pass-head">
+                    <span>✈ NORTH POLE AIRWAYS</span>
+                    <span>BOARDING PASS</span>
+                </div>
+                <div class="pass-route">
+                    <div><small>FROM</small><b>APART</b><em>this Christmas</em></div>
+                    <div class="plane">❤ ✈ ❤</div>
+                    <div><small>TO</small><b>TOGETHER</b><em>next Christmas</em></div>
+                </div>
+                <div class="pass-grid">
+                    <div><small>PASSENGERS</small><span id="passNames">Jaz &amp; Saad</span></div>
+                    <div><small>DATE</small><span id="passDate">25 DEC</span></div>
+                    <div><small>SEAT</small><span>Right next to you</span></div>
+                    <div><small>CLASS</small><span>Forever</span></div>
+                </div>
+                <p class="pass-incl">Includes: matching pyjamas · hot cocoa · mistletoe · zero miles in between</p>
+            </div>
+            <div class="pass-stub">
+                <small>GATE</small><b>❤</b>
+                <small>FLIGHT</small><b id="passFlight">XMAS27</b>
+                <div class="barcode"></div>
+            </div>
+        </div>
+    </section>
+
     <!-- countdown -->
     <section class="section countdown-section">
-        <p class="kicker reveal">THE MAGIC BEGINS IN</p>
+        <p class="kicker reveal">OUR FIRST CHRISTMAS IS IN</p>
         <div class="countdown reveal" id="countdown">
             <div class="cd"><span id="cdD">00</span><small>DAYS</small></div>
             <div class="cd"><span id="cdH">00</span><small>HOURS</small></div>
             <div class="cd"><span id="cdM">00</span><small>MINUTES</small></div>
             <div class="cd"><span id="cdS">00</span><small>SECONDS</small></div>
         </div>
-        <p class="lead reveal" id="cdNote" style="margin:1.6rem 0 0">until Christmas morning ✦</p>
-    </section>
-
-    <!-- wish cards -->
-    <section class="section">
-        <h2 class="reveal">Four Little Gifts</h2>
-        <p class="lead reveal">Unwrapped, just for you</p>
-        <div class="cards">
-            <article class="card">
-                <span class="icon">🕯️</span>
-                <h3>PEACE</h3>
-                <p>Slow mornings, soft music, and a calm that settles deep in your bones.</p>
-            </article>
-            <article class="card">
-                <span class="icon">✨</span>
-                <h3>JOY</h3>
-                <p>The kind that sneaks up on you — in small moments and silly giggles.</p>
-            </article>
-            <article class="card">
-                <span class="icon">❤️</span>
-                <h3>LOVE</h3>
-                <p>Warm hugs, full tables, and people who feel like home.</p>
-            </article>
-            <article class="card">
-                <span class="icon">🌟</span>
-                <h3>HOPE</h3>
-                <p>A bright star to follow into a beautiful year ahead.</p>
-            </article>
-        </div>
+        <p class="lead reveal" id="cdNote" style="margin:1.6rem 0 0">enjoy every single moment of it ✦</p>
     </section>
 
     <!-- make a wish -->
     <section class="section">
         <h2 class="reveal">Make a Wish</h2>
-        <p class="lead reveal">Whisper it to the stars — they're listening tonight</p>
+        <p class="lead reveal">Whisper it to the stars — I'll be wishing on the same ones</p>
         <form class="wish-box reveal" id="wishForm" autocomplete="off">
             <input type="text" id="wishInput" maxlength="80" placeholder="I wish for…" aria-label="Your Christmas wish">
             <button class="btn" type="submit">SEND TO THE STARS</button>
@@ -1173,14 +1498,19 @@
             <circle cx="66" cy="136" r="4" fill="#d7263d" class="twinkle-light" style="animation-delay:1s"/>
             <circle cx="104" cy="144" r="4" fill="#ff5a6e" class="twinkle-light" style="animation-delay:.2s"/>
         </svg>
-        <div class="final reveal">Merry Christmas &amp; Happy New Year</div>
+        <div class="final reveal">Merry Christmas, <span id="finalName">Jaz</span></div>
         <p class="memory reveal">
-            Years from now, when the lights come down and the snow melts away,
-            I hope you still remember this little scroll —
-            and how much you mean to me, <b id="memoryName">Jaz</b> ❤
+            This is our first Christmas, and we're apart —
+            but it's only the first of so many.
+            Enjoy every moment of this one, <b id="memoryName">Jaz</b>.
+            Next year, we'll make it so special. ❤
         </p>
+        <button class="btn sky-btn reveal" id="skyBtn" type="button">LIGHT UP THE SKY ✦</button>
         <div class="year reveal" id="year"></div>
     </footer>
+
+    <canvas id="fireworks" aria-hidden="true"></canvas>
+    <button class="music-btn" id="musicBtn" type="button" aria-label="Toggle music">♪</button>
 
     <script>
         const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -1195,9 +1525,16 @@
             document.getElementById('memoryName').textContent = to;
         }
         if (from) document.getElementById('fromName').textContent = from;
+        document.getElementById('finalName').textContent = to;
+        document.getElementById('pinFrom').textContent = from.toUpperCase();
+        document.getElementById('pinTo').textContent = to.toUpperCase();
+        document.getElementById('passNames').textContent = `${to} & ${from}`;
         const now = new Date();
+        // "next Christmas together" = the Christmas after this one
         const yr = now.getMonth() === 11 ? now.getFullYear() + 1 : now.getFullYear();
-        document.getElementById('year').textContent = `✦ CHEERS TO ${yr} ✦`;
+        document.getElementById('passDate').textContent = `25 DEC ${yr}`;
+        document.getElementById('passFlight').textContent = `XMAS${String(yr).slice(2)}`;
+        document.getElementById('year').textContent = `✦ SEE YOU UNDER THE MISTLETOE · CHRISTMAS ${yr} ✦`;
 
         /* ---------- twinkling stars ---------- */
         const starsEl = document.getElementById('stars');
@@ -1280,12 +1617,13 @@
         const flakeCount = reduceMotion ? 0 : Math.min(160, Math.floor(W / 8));
         for (let i = 0; i < flakeCount; i++) flakes.push(makeFlake(false));
         let wind = 0;
+        let storm = 1;     // >1 during a shake-snowstorm
         function snow() {
             ctx.clearRect(0, 0, W, H);
             for (const f of flakes) {
-                f.drift += 0.01;
-                f.y += f.speed;
-                f.x += Math.sin(f.drift) * f.sway + wind;
+                f.drift += 0.01 * storm;
+                f.y += f.speed * storm;
+                f.x += Math.sin(f.drift) * f.sway * storm + wind;
                 if (f.y > H + 10 || f.x < -20 || f.x > W + 20) Object.assign(f, makeFlake(true));
                 if (f.heart) {
                     ctx.font = `${8 + f.r * 4}px serif`;
@@ -1303,6 +1641,7 @@
                 }
             }
             wind *= 0.96;
+            storm += (1 - storm) * 0.015;
             requestAnimationFrame(snow);
         }
         if (flakeCount) snow();
@@ -1495,7 +1834,9 @@
             if (opened) return;
             opened = true;
             intro.classList.add('open');
-            const g = document.getElementById('gift').getBoundingClientRect();
+            startMusic();
+            enableShake();
+            const g =document.getElementById('gift').getBoundingClientRect();
             setTimeout(() => confettiBurst(g.left + g.width / 2, g.top + g.height / 3, 120), 250);
             setTimeout(() => {
                 document.body.classList.remove('locked');
@@ -1517,8 +1858,8 @@
         title.setAttribute('aria-label', 'Merry Christmas');
 
         /* ---------- marquee bands ---------- */
-        const phrase1 = `MERRY CHRISTMAS ✦ ${to.toUpperCase()} ✦ JOY ✦ LOVE ✦ PEACE ✦ HOPE ✦ `;
-        const phrase2 = `❄ LET IT SNOW ❄ MADE WITH LOVE BY ${from.toUpperCase()} ❄ HAPPY HOLIDAYS `;
+        const phrase1 = `OUR FIRST CHRISTMAS ✦ ${to.toUpperCase()} ✦ MILES APART ✦ CLOSE AT HEART ✦ `;
+        const phrase2 = `❄ SAME MOON ❄ SAME SKY ❄ MADE WITH LOVE BY ${from.toUpperCase()} ❄ NEXT YEAR, TOGETHER `;
         document.getElementById('marquee').innerHTML = `<div class="run">${phrase1.repeat(8)}</div>`;
         document.getElementById('marquee2').innerHTML = `<div class="run">${phrase2.repeat(8)}</div>`;
 
@@ -1531,11 +1872,15 @@
             if (n.getMonth() === 11 && n.getDate() === 25) {
                 document.getElementById('countdown').style.display = 'none';
                 document.querySelector('.kicker').textContent = 'TODAY IS THE DAY';
-                document.getElementById('cdNote').textContent = `It's Christmas, ${to}! 🎄❤`;
+                document.getElementById('cdNote').textContent = `It's our first Christmas, ${to}! 🎄❤ Enjoy every second — next year, together.`;
                 return;
             }
             let target = new Date(n.getFullYear(), 11, 25);
-            if (n > target) target = new Date(n.getFullYear() + 1, 11, 25);
+            if (n > target) {
+                target = new Date(n.getFullYear() + 1, 11, 25);
+                document.querySelector('.kicker').textContent = 'CHRISTMAS TOGETHER IS IN';
+                document.getElementById('cdNote').textContent = 'and I\'m counting every second ✦';
+            }
             let diff = Math.max(0, target - n) / 1000;
             const vals = {
                 d: Math.floor(diff / 86400),
@@ -1580,6 +1925,308 @@
                 card.style.setProperty('--ry', '0deg');
             });
         });
+
+        /* =====================================================
+           FIRST-CHRISTMAS-APART LAYER
+           ===================================================== */
+
+        /* ---------- music box "Jingle Bells" (Web Audio, no files) ---------- */
+        let audioCtx = null, master = null, musicPlaying = false, loopTimer = null;
+        const musicBtn = document.getElementById('musicBtn');
+        const NOTE = { C3: 130.81, F3: 174.61, G3: 196.00, C5: 523.25, D5: 587.33, E5: 659.25, F5: 698.46, G5: 783.99 };
+        const verseA = [['E5',1],['E5',1],['E5',2], ['E5',1],['E5',1],['E5',2], ['E5',1],['G5',1],['C5',1.5],['D5',.5], ['E5',4]];
+        const melody = [
+            ...verseA,
+            ['F5',1],['F5',1],['F5',1.5],['F5',.5], ['F5',1],['E5',1],['E5',1],['E5',.5],['E5',.5],
+            ['E5',1],['D5',1],['D5',1],['E5',1], ['D5',2],['G5',2],
+            ...verseA,
+            ['F5',1],['F5',1],['F5',1],['F5',1], ['F5',1],['E5',1],['E5',1],['E5',.5],['E5',.5],
+            ['G5',1],['G5',1],['F5',1],['D5',1], ['C5',4]
+        ];
+        const bassRoots = ['C3','C3','C3','C3','F3','C3','G3','G3','C3','C3','C3','C3','F3','C3','G3','C3'];
+        const BEAT = 0.3;
+
+        function bell(freq, t, vol = 0.12, len = 1.4) {
+            [[1, 1], [2, .35], [3, .12]].forEach(([mult, g]) => {
+                const o = audioCtx.createOscillator();
+                const gain = audioCtx.createGain();
+                o.type = 'sine';
+                o.frequency.value = freq * mult;
+                gain.gain.setValueAtTime(0.0001, t);
+                gain.gain.exponentialRampToValueAtTime(vol * g, t + 0.008);
+                gain.gain.exponentialRampToValueAtTime(0.0001, t + len / mult);
+                o.connect(gain).connect(master);
+                o.start(t);
+                o.stop(t + len + 0.1);
+            });
+        }
+
+        function scheduleLoop(start) {
+            let t = start;
+            melody.forEach(([n, beats]) => { bell(NOTE[n], t); t += beats * BEAT; });
+            bassRoots.forEach((n, bar) => {
+                const bt = start + bar * 4 * BEAT;
+                bell(NOTE[n], bt, 0.07, 1.1);
+                bell(NOTE[n] * 1.5, bt + 2 * BEAT, 0.04, 0.9);
+            });
+            const loopLen = (64 + 4) * BEAT;   // 16 bars + a little breath
+            loopTimer = setTimeout(() => scheduleLoop(start + loopLen), (start + loopLen - audioCtx.currentTime - 1) * 1000);
+        }
+
+        function startMusic() {
+            try {
+                if (!audioCtx) {
+                    audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+                    master = audioCtx.createGain();
+                    master.gain.value = 0.55;
+                    // soft "room" echo
+                    const delay = audioCtx.createDelay();
+                    const fb = audioCtx.createGain();
+                    delay.delayTime.value = 0.28;
+                    fb.gain.value = 0.25;
+                    master.connect(audioCtx.destination);
+                    master.connect(delay); delay.connect(fb); fb.connect(delay); delay.connect(audioCtx.destination);
+                    scheduleLoop(audioCtx.currentTime + 0.4);
+                }
+                audioCtx.resume();
+                musicPlaying = true;
+                musicBtn.classList.add('playing');
+                musicBtn.classList.remove('muted');
+            } catch (err) { musicBtn.style.display = 'none'; }
+        }
+        musicBtn.addEventListener('click', () => {
+            if (!audioCtx) return startMusic();
+            if (musicPlaying) {
+                audioCtx.suspend();
+                musicPlaying = false;
+                musicBtn.classList.remove('playing');
+                musicBtn.classList.add('muted');
+            } else startMusic();
+        });
+
+        /* ---------- shake for a snowstorm ---------- */
+        function onMotion(e) {
+            const a = e.accelerationIncludingGravity || e.acceleration;
+            if (!a) return;
+            const mag = Math.abs(a.x || 0) + Math.abs(a.y || 0) + Math.abs(a.z || 0);
+            if (mag > 32) {
+                storm = 6;
+                wind = (Math.random() - 0.5) * 8;
+                if (navigator.vibrate) navigator.vibrate(30);
+            }
+        }
+        function enableShake() {
+            if (!('DeviceMotionEvent' in window)) return;
+            if (typeof DeviceMotionEvent.requestPermission === 'function') {
+                // iOS asks for permission – this runs inside the gift tap, so it's allowed
+                DeviceMotionEvent.requestPermission()
+                    .then(s => { if (s === 'granted') window.addEventListener('devicemotion', onMotion); })
+                    .catch(() => {});
+            } else {
+                window.addEventListener('devicemotion', onMotion);
+            }
+        }
+
+        /* ---------- send a hug across the distance ---------- */
+        const hugBtn = document.getElementById('hugBtn');
+        const hugPath = document.getElementById('hugPath');
+        const distance = document.querySelector('.distance');
+        const hugCount = document.getElementById('hugCount');
+        let hugs = Number(localStorage.getItem('xmasHugs') || 0);
+        function renderHugs() {
+            if (hugs) hugCount.textContent = `${hugs} ${hugs === 1 ? 'hug' : 'hugs'} sent across the miles ❤`;
+        }
+        renderHugs();
+        hugBtn.addEventListener('click', () => {
+            const h = document.createElement('div');
+            h.className = 'traveler';
+            h.textContent = '❤';
+            distance.appendChild(h);
+            const len = hugPath.getTotalLength();
+            const dur = reduceMotion ? 10 : 1700;
+            const t0 = performance.now();
+            if (audioCtx && musicPlaying) bell(NOTE.G5 * 2, audioCtx.currentTime, 0.06, 0.8);
+            (function step(t) {
+                const k = Math.min(1, (t - t0) / dur);
+                const e = k < .5 ? 2 * k * k : 1 - Math.pow(-2 * k + 2, 2) / 2;
+                const p = hugPath.getPointAtLength(e * len);
+                h.style.left = (p.x / 600 * 100) + '%';
+                h.style.top = (p.y / 200 * 100) + '%';
+                h.style.transform = `scale(${1 + Math.sin(k * Math.PI) * .6})`;
+                if (k < 1) return requestAnimationFrame(step);
+                h.remove();
+                const pin = document.querySelector('.pin-b');
+                pin.classList.remove('hugged'); void pin.offsetWidth; pin.classList.add('hugged');
+                const r = pin.getBoundingClientRect();
+                confettiBurst(r.left + r.width / 2, r.top + 10, 30);
+                hugs++;
+                localStorage.setItem('xmasHugs', hugs);
+                renderHugs();
+            })(t0);
+        });
+
+        /* ---------- typewriter note ---------- */
+        const noteText =
+`I know this isn't how either of us pictured our first Christmas. No matching sweaters, no sharing hot chocolate, no falling asleep halfway through a movie together.
+
+But I don't want you to feel the distance today. I want you to enjoy every bit of it — the lights, the food, the people around you, all of it. And whenever it gets quiet, just know I'm right there with you, thinking of you.
+
+Enjoy this moment, ${to}. Next year, we'll make it so special. I promise.
+
+`;
+        const typedEl = document.getElementById('typed');
+        const noteCard = document.getElementById('noteCard');
+        function finishNote() {
+            const sig = document.createElement('span');
+            sig.className = 'sig';
+            sig.textContent = `— ${from} ❤`;
+            typedEl.appendChild(sig);
+            noteCard.classList.add('done');
+        }
+        function typeNote() {
+            if (reduceMotion) { typedEl.textContent = noteText; return finishNote(); }
+            const node = document.createTextNode('');
+            typedEl.appendChild(node);
+            let i = 0;
+            (function next() {
+                if (i >= noteText.length) return finishNote();
+                const ch = noteText[i++];
+                node.data += ch;
+                const pause = ch === '\n' ? 260 : /[.,—!]/.test(ch) ? 320 : 24 + Math.random() * 30;
+                setTimeout(next, pause);
+            })();
+        }
+        new IntersectionObserver((entries, obs) => {
+            if (entries[0].isIntersecting) { obs.disconnect(); setTimeout(typeNote, 600); }
+        }, { threshold: 0.4 }).observe(noteCard);
+
+        /* ---------- fireworks that spell the name ---------- */
+        const fw = document.getElementById('fireworks');
+        const fx = fw.getContext('2d');
+        let FW = 0, FH = 0, sparks = [], rockets = [], fwRunning = false;
+        function fwResize() {
+            const dpr = Math.min(window.devicePixelRatio || 1, 2);
+            FW = innerWidth; FH = innerHeight;
+            fw.width = FW * dpr; fw.height = FH * dpr;
+            fx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        }
+        fwResize();
+        window.addEventListener('resize', fwResize);
+        const fwColors = ['#ff3b55', '#ffffff', '#ff8a9a', '#ffd6dc', '#d7263d'];
+
+        function namePoints() {
+            const off = document.createElement('canvas');
+            const size = Math.min(FW / (to.length * 0.82), FH * 0.28, 240);
+            off.width = FW; off.height = FH;
+            const o = off.getContext('2d');
+            o.fillStyle = '#fff';
+            o.font = `700 ${size}px Cinzel, Georgia, serif`;
+            o.textAlign = 'center';
+            o.textBaseline = 'middle';
+            o.fillText(to.toUpperCase(), FW / 2, FH * 0.36);
+            const data = o.getImageData(0, 0, FW, FH).data;
+            const gap = FW < 600 ? 5 : 7;
+            const pts = [];
+            for (let y = 0; y < FH; y += gap)
+                for (let x = 0; x < FW; x += gap)
+                    if (data[(y * FW + x) * 4 + 3] > 128) pts.push([x, y]);
+            return pts;
+        }
+
+        function burst(x, y, shape) {
+            const n = shape === 'heart' ? 90 : 70;
+            const color = fwColors[Math.floor(Math.random() * fwColors.length)];
+            for (let i = 0; i < n; i++) {
+                let vx, vy;
+                if (shape === 'heart') {
+                    const t = (i / n) * Math.PI * 2;
+                    vx = 16 * Math.pow(Math.sin(t), 3) * 0.32;
+                    vy = -(13 * Math.cos(t) - 5 * Math.cos(2 * t) - 2 * Math.cos(3 * t) - Math.cos(4 * t)) * 0.32;
+                } else {
+                    const a = Math.random() * Math.PI * 2, s = 1.5 + Math.random() * 4.5;
+                    vx = Math.cos(a) * s; vy = Math.sin(a) * s;
+                }
+                sparks.push({ x, y, vx, vy, life: 1, decay: 0.010 + Math.random() * 0.012, color: i % 4 ? color : '#fff', size: 1.6 + Math.random() * 1.4 });
+            }
+        }
+
+        function nameBurst() {
+            const cx = FW / 2, cy = FH * 0.36;
+            const pts = namePoints();
+            pts.forEach(([tx, ty], i) => {
+                sparks.push({
+                    x: cx, y: cy, tx, ty, word: true, t: 0,
+                    hold: 170 + Math.random() * 40,
+                    color: i % 3 ? '#ff3b55' : '#ffffff',
+                    size: FW < 600 ? 1.8 : 2.2,
+                    life: 1, vx: 0, vy: 0, decay: 0.012
+                });
+            });
+            burst(cx, cy, 'heart');
+        }
+
+        function launch(x, targetY, then) {
+            rockets.push({ x, y: FH + 10, vy: -(Math.sqrt(2 * 0.12 * (FH - targetY))), targetY, then });
+            if (!fwRunning) { fwRunning = true; requestAnimationFrame(fwLoop); }
+        }
+
+        function fwLoop() {
+            fx.globalCompositeOperation = 'destination-out';
+            fx.fillStyle = 'rgba(0,0,0,0.22)';
+            fx.fillRect(0, 0, FW, FH);
+            fx.globalCompositeOperation = 'lighter';
+
+            rockets = rockets.filter(r => {
+                r.y += r.vy; r.vy += 0.12;
+                fx.fillStyle = '#ffd6dc';
+                fx.beginPath(); fx.arc(r.x, r.y, 2.2, 0, Math.PI * 2); fx.fill();
+                sparks.push({ x: r.x + (Math.random() - .5) * 2, y: r.y + 4, vx: (Math.random() - .5) * .4, vy: 1, life: .6, decay: .04, color: '#ff8a9a', size: 1.2 });
+                if (r.vy >= 0 || r.y <= r.targetY) { r.then(r.x, r.y); return false; }
+                return true;
+            });
+
+            sparks = sparks.filter(s => {
+                if (s.word) {
+                    s.t++;
+                    if (s.t < s.hold) {
+                        s.x += (s.tx - s.x) * 0.075;
+                        s.y += (s.ty - s.y) * 0.075;
+                        s.life = 0.75 + Math.random() * 0.25;   // twinkle
+                    } else {
+                        s.vy += 0.05; s.y += s.vy; s.x += (Math.random() - .5) * .6;
+                        s.life -= s.decay;
+                    }
+                } else {
+                    s.vx *= 0.985; s.vy = s.vy * 0.985 + 0.045;
+                    s.x += s.vx; s.y += s.vy;
+                    s.life -= s.decay;
+                }
+                if (s.life <= 0) return false;
+                fx.globalAlpha = Math.max(0, s.life);
+                fx.fillStyle = s.color;
+                fx.beginPath(); fx.arc(s.x, s.y, s.size, 0, Math.PI * 2); fx.fill();
+                return true;
+            });
+            fx.globalAlpha = 1;
+
+            if (rockets.length || sparks.length) requestAnimationFrame(fwLoop);
+            else { fwRunning = false; fx.clearRect(0, 0, FW, FH); }
+        }
+
+        let showBusy = false;
+        function fireworkShow() {
+            if (reduceMotion || showBusy) return;
+            showBusy = true;
+            const shapes = ['round', 'heart', 'round', 'heart'];
+            shapes.forEach((shape, i) => setTimeout(() =>
+                launch(FW * (0.15 + Math.random() * 0.7), FH * (0.15 + Math.random() * 0.3), (x, y) => burst(x, y, shape)), i * 550));
+            setTimeout(() => launch(FW / 2, FH * 0.36, () => nameBurst()), 2600);
+            setTimeout(() => { showBusy = false; }, 7000);
+        }
+        document.getElementById('skyBtn').addEventListener('click', fireworkShow);
+        new IntersectionObserver((entries, obs) => {
+            if (entries[0].isIntersecting) { obs.disconnect(); setTimeout(fireworkShow, 500); }
+        }, { threshold: 0.6 }).observe(document.querySelector('footer .final'));
 
         /* ---------- sparkle cursor trail ---------- */
         if (finePointer && !reduceMotion) {
